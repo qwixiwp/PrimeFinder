@@ -20,7 +20,7 @@ current val--, = 2
 
 int main(int argc, const char * argv[]) {
 
-    uint64_t startNumber = 6;
+    uint64_t startNumber = 6; // minimum value = 6
     uint64_t endNumber = 20000;
     
     for(uint64_t i = startNumber; i <= endNumber; i++){
