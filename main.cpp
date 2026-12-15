@@ -1,3 +1,20 @@
+/*
+ 
+ Fill a target number with addition to see if multiples fit into the number, ie modulo
+ 
+ number : the number we will try as prime
+ 
+ currentVal: the current number that we are testing, to find a multiple inside number
+ 
+ bucket: this one fills up with currentVal until bucket >= number
+ 
+ mult: how many currentVal are inside bucket, used for substracting from bucket when currentVal decreases. for example:
+ 
+bucket:6 number 7, current val 3, mult 2
+current val--, = 2
+ (bucket)6 - mult = 4, 2*2 = 4
+ 
+ */
 
 #include <iostream>
 
