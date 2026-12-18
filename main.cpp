@@ -44,8 +44,8 @@ int main(int argc, const char * argv[]) {
                 break;
             }
             
-            bucket += mult;
-            currentValue++;
+            bucket += mult + mult;
+            currentValue += 2;
         }
         
         if(prime){
