@@ -1,18 +1,14 @@
 /*
  
- Fill a target number with addition to see if multiples fit into the number, ie modulo
+ Fill a target number with addition to see if multiples fit into the number
  
  number : the number we will try as prime
  
- currentVal: the current number that we are testing, to find a multiple inside number
+ currentValue: the current multiple that we are testing
  
  bucket: this one fills up with currentVal until bucket >= number
  
- mult: how many currentVal are inside bucket, used for substracting from bucket when currentVal decreases. for example:
- 
-bucket:6 number 7, current val 3, mult 2
-current val--, = 2
- (bucket)6 - mult = 4, 2*2 = 4
+ mult: how many currentVal are inside bucket
  
  */
 
@@ -20,24 +16,25 @@ current val--, = 2
 
 int main(int argc, const char * argv[]) {
 
-    uint64_t startNumber = 6; // minimum value = 6
+    uint64_t startNumber = 3;/// minimum 3, must be odd value
     uint64_t endNumber = 20000;
     
-    for(uint64_t i = startNumber; i <= endNumber; i++){
+    for(uint64_t number = startNumber; number <= endNumber; number += 2){
         
-        uint64_t number = i;
-        uint64_t currentVal = number / 3;
-        uint64_t bucket = currentVal;
-        uint64_t mult = 1;
+        uint64_t maxValue = std::sqrt(number);
+        uint64_t currentValue = 3;
+        uint64_t bucket = number;
+        bucket -= number % 3;
+        uint64_t mult = bucket / 3;
         bool prime = true;
 
-        while(currentVal > 1){
+        while(currentValue <= maxValue){
             while(bucket > number){
-                bucket -= currentVal;
+                bucket -= currentValue;
                 mult--;
             }
             while(bucket < number){
-                bucket += currentVal;
+                bucket += currentValue;
                 mult++;
             }
             
@@ -47,8 +44,8 @@ int main(int argc, const char * argv[]) {
                 break;
             }
             
-            bucket -= mult;
-            currentVal--;
+            bucket += mult;
+            currentValue++;
         }
         
         if(prime){
